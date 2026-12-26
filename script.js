@@ -598,7 +598,8 @@
         '<div class="bar"><i style="width:' + pct + '%"></i></div>' +
         '<span class="card-status' + (done ? ' done' : '') + '">' + (done ? '✓ Selesai' : 'Belum') + '</span>' +
         '<div class="card-actions">' +
-          '<button class="btn btn-pink sm" type="button" data-act="open">' + (it.dibuka && !done ? 'Lanjut' : 'Mulai') + '</button>' +
+          '<button class="btn btn-pink sm" type="button" data-act="materi" data-materi="' + it.id + '">Buka Materi →</button>' +
+
           (it.link ? '<button class="btn btn-ghost sm" type="button" data-act="link" aria-label="Buka materi" title="Buka materi">↗</button>' : '') +
           (done ? '' : '<button class="btn btn-ghost sm" type="button" data-act="next">+1 sesi</button>') +
           '<button class="btn btn-ghost sm edit-only" type="button" data-act="edit" aria-label="Edit">✎</button>' +
@@ -1147,5 +1148,18 @@
   } else {
     init();
   }
+/* === kartu mapel -> materi.html === */
+document.addEventListener('click', function (e) {
+  var btn = e.target.closest ? e.target.closest('[data-act="materi"]') : null;
+  if (!btn) return;
+  e.preventDefault();
+  e.stopPropagation();
+  if (e.stopImmediatePropagation) e.stopImmediatePropagation();
+  var id = btn.getAttribute('data-materi');
+  if (id) location.href = 'materi.html?mapel=' + encodeURIComponent(id);
+}, true);
 
 })();
+
+
+
