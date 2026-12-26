@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#07051a">
+  <title>Vintec.pkl — Perpustakaan Belajarku</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Silkscreen:wght@400;700&family=Space+Mono:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body data-page="home">
+  <div class="bg-grid" aria-hidden="true"></div>
+
+  <header class="topbar">
+    <a class="brand" href="index.html"><span class="brand-mark">▚</span> Library Abdillah</a>
+    <nav class="topnav">
+      <a href="index.html" data-nav="Beranda" class="active">Beranda</a>
+      <a href="collection.html?kategori=Koleksi" data-nav="Koleksi">Koleksi</a>
+      <a href="collection.html?kategori=Project" data-nav="Project">Project</a>
+      <a href="collection.html?kategori=English" data-nav="English">English</a>
+    </nav>
+    <div class="xp-hud">
+      <span class="level" id="levelLabel">LV 1</span>
+      <div class="xp-bar" title="XP"><span id="xpFill"></span></div>
+      <span class="xp-num" id="xpNum">0 XP</span>
+      <button class="mode-btn" id="editToggle" type="button" aria-pressed="false">Mode Edit</button>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <section class="hero">
+      <div class="hero-main">
+        <p class="eyebrow">Akademi Mandiri · Data Science · Kelas DDP</p>
+        <ol class="stepper" id="stepper" aria-label="Alur belajar"></ol>
+
+        <div class="next-card">
+          <div>
+            <p class="eyebrow pink">Lanjut Belajar</p>
+            <h1 id="nextTitle">Fundamental kalkulus</h1>
+            <p class="muted" id="nextMeta">Materi · tamatin dapet +40 XP</p>
+          </div>
+          <a class="btn btn-pink" id="nextBtn" href="#">Lanjut belajar →</a>
+        </div>
+
+        <p class="online"><span class="dot"></span> Online <span class="sep">·</span> <span id="today"></span></p>
+      </div>
+
+      <aside class="hero-side panel">
+        <p class="eyebrow pink">Cara Dapet XP</p>
+        <ul class="xp-rules">
+          <li>Buka file <b>+10</b></li>
+          <li>Tamatin file <b>+40</b></li>
+          <li>Aktif hari ini <b>+15</b></li>
+        </ul>
+        <p class="tips">TIPS: Tamatin 1 file = +40 XP · <span id="dateLabel"></span></p>
+        <div class="mini-stats">
+          <div><span id="statItems">0</span><small>Koleksi</small></div>
+          <div><span id="statDone">0</span><small>Selesai</small></div>
+          <div><span id="statSesi">0</span><small>Sesi</small></div>
+        </div>
+      </aside>
+    </section>
+
+    <section class="window" aria-labelledby="libTitle">
+      <div class="win-bar">
+        <span class="win-title" id="libTitle">C:\Vintec\Library</span>
+        <span class="win-dots"><i></i><i></i><i></i></span>
+      </div>
+      <div class="win-body">
+        <div class="toolbar">
+          <div class="tabs" id="tabs" role="tablist"></div>
+          <div class="tools">
+            <label class="search">
+              <span>⌕</span>
+              <input id="search" type="search" placeholder="Cari koleksi..." autocomplete="off">
+            </label>
+            <button class="btn btn-ghost" id="addBtn" type="button">+ Tambah</button>
+          </div>
+        </div>
+        <div class="grid" id="grid"></div>
+        <p class="empty" id="empty" hidden>Tidak ada yang cocok. Coba kata kunci lain.</p>
+      </div>
+    </section>
+
+    <footer class="foot">
+      <span>© <span id="year"></span> Library Abdillah — database belajarku sendiri.</span>
+      <span class="foot-actions">
+        <button id="exportBtn" type="button">Ekspor JSON</button>
+        <label class="import">Impor JSON<input id="importFile" type="file" accept="application/json" hidden></label>
+        <button id="resetBtn" type="button">Reset</button>
+      </span>
+    </footer>
+  </main>
+
+  <!-- Modal tambah/edit -->
+  <div class="modal" id="modal" hidden>
+    <div class="modal-box panel" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+      <div class="modal-head">
+        <h2 id="modalTitle">Tambah Item</h2>
+        <button class="icon-btn" id="modalClose" type="button" aria-label="Tutup">✕</button>
+      </div>
+      <form id="itemForm">
+        <label>Judul
+          <input id="fJudul" required maxlength="80" placeholder="cth. Fundamental kalkulus">
+        </label>
+        <div class="row">
+          <label>Kategori
+            <select id="fKategori">
+              <option>Koleksi</option>
+              <option>Project</option>
+              <option>English</option>
+            </select>
+          </label>
+          <label>Tipe
+            <select id="fTipe">
+              <option>Materi</option>
+              <option>Notebook</option>
+              <option>Gambar</option>
+              <option>File</option>
+              <option>Project</option>
+            </select>
+          </label>
+        </div>
+        <div class="row">
+          <label>Progres selesai
+            <input id="fSelesai" type="number" min="0" value="0">
+          </label>
+          <label>Total sesi
+            <input id="fTotal" type="number" min="1" value="1">
+          </label>
+        </div>
+        <div class="row">
+          <label>Ikon (emoji)
+            <input id="fEmoji" maxlength="4" placeholder="📘" value="📘">
+          </label>
+          <label>Warna
+            <select id="fWarna">
+              <option value="pink">Pink</option>
+              <option value="violet">Violet</option>
+              <option value="cyan">Cyan</option>
+              <option value="green">Green</option>
+              <option value="gold">Gold</option>
+            </select>
+          </label>
+        </div>
+        <label>Link (opsional)
+          <input id="fLink" type="text" placeholder="collection.html?kategori=Project atau https://...">
+        </label>
+        <label class="check">
+          <input id="fKunci" type="checkbox"> Kunci item (segera hadir)
+        </label>
+        <div class="modal-actions">
+          <button class="btn btn-ghost" id="deleteBtn" type="button" hidden>Hapus</button>
+          <button class="btn btn-pink" type="submit">Simpan</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
