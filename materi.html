@@ -1,0 +1,353 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Materi · vintec.pkl</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Silkscreen:wght@400;700&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#0b0d12;
+  --panel:#131722;
+  --panel-2:#181d2b;
+  --line:#242b3d;
+  --line-2:#323c56;
+  --text:#e8ebf2;
+  --muted:#8c94aa;
+  --pink:#ff4fd8;
+  --pink-soft:rgba(255,79,216,.12);
+  --ok:#39d98a;
+  --warn:#ffd166;
+  --radius:14px;
+}
+*{box-sizing:border-box}
+html,body{margin:0;padding:0}
+body{
+  background:var(--bg);
+  color:var(--text);
+  font-family:'Space Mono',ui-monospace,SFMono-Regular,Menlo,monospace;
+  font-size:15px;
+  line-height:1.65;
+  min-height:100vh;
+  padding-bottom:110px;
+  -webkit-text-size-adjust:100%;
+}
+a{color:inherit;text-decoration:none}
+button{font-family:inherit;cursor:pointer}
+h1,h2,h3{margin:0;line-height:1.25;font-weight:700}
+p{margin:0}
+.muted{color:var(--muted)}
+
+/* ---------- topbar ---------- */
+.topbar{
+  position:sticky;top:0;z-index:50;
+  display:flex;align-items:center;justify-content:space-between;
+  gap:12px;padding:12px 18px;
+  background:rgba(11,13,18,.88);
+  backdrop-filter:blur(8px);
+  border-bottom:1px solid var(--line);
+}
+.brand{font-family:'Silkscreen',monospace;font-size:14px;color:var(--pink);letter-spacing:.5px}
+.brand span{color:var(--muted)}
+.topnav{display:flex;gap:14px;font-size:13px;color:var(--muted)}
+.topnav a{padding:4px 8px;border-radius:8px;transition:.15s}
+.topnav a:hover{color:var(--text);background:var(--panel-2)}
+
+/* ---------- layout ---------- */
+main{max-width:1080px;margin:0 auto;padding:22px 18px 40px}
+.view{animation:fade .18s ease both}
+@keyframes fade{from{opacity:0;transform:translateY(4px)}to{opacity:1;transform:none}}
+[hidden]{display:none !important}
+
+.back{
+  display:inline-flex;align-items:center;gap:6px;
+  font-size:13px;color:var(--muted);
+  padding:6px 10px;border:1px solid var(--line);border-radius:10px;
+  margin-bottom:16px;transition:.15s;
+}
+.back:hover{color:var(--text);border-color:var(--line-2);background:var(--panel)}
+
+/* ---------- header mapel ---------- */
+.mapel-head{
+  display:flex;gap:16px;align-items:flex-start;
+  background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);
+  padding:18px;margin-bottom:26px;
+}
+.mapel-emoji{
+  flex:0 0 auto;width:52px;height:52px;border-radius:12px;
+  display:grid;place-items:center;font-size:26px;
+  background:var(--pink-soft);border:1px solid var(--line);
+}
+.mapel-info{flex:1;min-width:0}
+.mapel-info h1{font-size:clamp(19px,2.6vw,25px)}
+.mapel-kicker{
+  font-family:'Silkscreen',monospace;font-size:10px;letter-spacing:1px;
+  color:var(--pink);text-transform:uppercase;margin-bottom:6px;
+}
+.bar{height:6px;border-radius:99px;background:#1d2333;overflow:hidden;margin-top:12px}
+.bar i{display:block;height:100%;width:0;border-radius:99px;background:var(--pink);transition:width .35s ease}
+
+/* ---------- bab ---------- */
+.bab{margin-bottom:30px}
+.bab-head{
+  display:flex;align-items:center;justify-content:space-between;gap:10px;
+  padding-bottom:10px;margin-bottom:14px;border-bottom:1px solid var(--line);
+}
+.bab-label{
+  font-family:'Silkscreen',monospace;font-size:11px;letter-spacing:1px;
+  color:var(--muted);text-transform:uppercase;
+}
+.bab-title{font-size:18px;margin-top:4px}
+.bab-count{font-size:12px;color:var(--muted);white-space:nowrap}
+
+.kartu-grid{
+  display:grid;gap:12px;
+  grid-template-columns:repeat(auto-fill,minmax(230px,1fr));
+}
+.kartu{
+  position:relative;display:flex;gap:12px;align-items:flex-start;
+  background:var(--panel);border:1px solid var(--line);border-radius:12px;
+  padding:14px;transition:.15s;text-align:left;width:100%;color:var(--text);
+}
+.kartu:hover{border-color:var(--pink);background:var(--panel-2);transform:translateY(-2px)}
+.kartu .emoji{font-size:18px;line-height:1.2;flex:0 0 auto}
+.kartu .body{flex:1;min-width:0}
+.kartu .judul{font-size:14px;font-weight:700;display:block;overflow-wrap:anywhere}
+.kartu .sub{font-size:11px;color:var(--muted);margin-top:4px;letter-spacing:.4px}
+.kartu.done{border-color:rgba(57,217,138,.45)}
+.kartu.done .judul::after{content:" ✓";color:var(--ok)}
+.kartu .tools{display:flex;gap:4px;position:absolute;top:8px;right:8px;opacity:0;transition:.15s}
+.kartu:hover .tools,.kartu:focus-within .tools{opacity:1}
+.kartu .tools button{
+  background:#0e121b;border:1px solid var(--line);color:var(--muted);
+  border-radius:8px;font-size:12px;padding:3px 6px;line-height:1;
+}
+.kartu .tools button:hover{color:var(--text);border-color:var(--line-2)}
+
+.empty{
+  border:1px dashed var(--line-2);border-radius:var(--radius);
+  padding:28px 18px;text-align:center;color:var(--muted);font-size:13px;
+}
+
+/* ---------- tombol ---------- */
+.btn{
+  display:inline-flex;align-items:center;justify-content:center;gap:6px;
+  background:var(--panel-2);color:var(--text);
+  border:1px solid var(--line-2);border-radius:10px;
+  padding:10px 16px;font-size:13px;transition:.15s;
+}
+.btn:hover{border-color:var(--pink)}
+.btn:disabled{opacity:.35;cursor:not-allowed}
+.btn.primary{background:var(--pink);border-color:var(--pink);color:#12030f;font-weight:700}
+.btn.primary:hover{filter:brightness(1.08)}
+.btn.ghost{background:transparent}
+.btn.small{padding:6px 10px;font-size:12px}
+.btn.danger{color:#ff8080;border-color:rgba(255,128,128,.4)}
+.btn.danger:hover{border-color:#ff8080}
+.add-row{display:flex;justify-content:center;margin-top:24px}
+
+/* ---------- baca ---------- */
+.crumb{display:flex;flex-wrap:wrap;gap:6px;font-size:12px;color:var(--muted);margin-bottom:10px}
+.crumb a{color:var(--muted);border-bottom:1px dotted var(--line-2)}
+.crumb a:hover{color:var(--pink)}
+.read-head{display:flex;align-items:flex-start;justify-content:space-between;gap:12px;margin-bottom:18px}
+.read-head h1{font-size:clamp(20px,3vw,28px)}
+.read-tools{display:flex;gap:6px;flex:0 0 auto}
+.read-body{
+  background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);
+  padding:20px;min-height:180px;overflow-wrap:anywhere;
+}
+.read-body .teks{white-space:pre-wrap}
+.read-body img.media{max-width:100%;height:auto;border-radius:10px;display:block;margin:0 auto;cursor:zoom-in}
+.read-body iframe.media{
+  width:100%;border:1px solid var(--line);border-radius:10px;background:#000;
+}
+.read-body iframe.media.html-frame{height:min(78vh,820px)}
+.read-body iframe.media.pdf-frame{height:min(80vh,860px)}
+.read-body .video-wrap{position:relative;width:100%;padding-top:56.25%;border-radius:10px;overflow:hidden;border:1px solid var(--line)}
+.read-body .video-wrap iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+.read-body .kosong{color:var(--muted);font-size:13px}
+.read-body .open-raw{display:flex;justify-content:flex-end;margin-top:12px}
+
+.read-bar{
+  position:fixed;left:0;right:0;bottom:0;z-index:40;
+  display:flex;align-items:center;justify-content:space-between;gap:10px;
+  padding:12px 18px;
+  background:rgba(11,13,18,.92);backdrop-filter:blur(8px);
+  border-top:1px solid var(--line);
+}
+.read-bar .btn{flex:1;max-width:230px}
+.read-bar .btn.primary{flex:0 0 auto;max-width:none;padding-left:20px;padding-right:20px}
+@media(max-width:520px){
+  .read-bar{padding:10px}
+  .read-bar .btn{font-size:12px;padding:10px 8px}
+}
+
+/* ---------- modal ---------- */
+.modal{
+  position:fixed;inset:0;z-index:100;display:grid;place-items:center;
+  background:rgba(4,5,9,.72);backdrop-filter:blur(3px);padding:16px;
+}
+.modal-card{
+  width:100%;max-width:520px;max-height:90vh;overflow:auto;
+  background:var(--panel);border:1px solid var(--line-2);border-radius:16px;
+  padding:18px;
+}
+.modal-head{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:14px}
+.modal-head span{font-family:'Silkscreen',monospace;font-size:12px;color:var(--pink);letter-spacing:.5px}
+.icon-btn{background:transparent;border:1px solid var(--line);color:var(--muted);border-radius:8px;width:28px;height:28px;line-height:1}
+.icon-btn:hover{color:var(--text);border-color:var(--line-2)}
+
+form label{display:block;font-size:12px;color:var(--muted);margin-bottom:12px}
+form input,form select,form textarea{
+  width:100%;margin-top:6px;
+  background:#0e121b;color:var(--text);
+  border:1px solid var(--line-2);border-radius:10px;
+  padding:10px 12px;font-family:inherit;font-size:14px;line-height:1.5;
+}
+form textarea{resize:vertical;min-height:110px}
+form input:focus,form select:focus,form textarea:focus{outline:none;border-color:var(--pink)}
+.row{display:flex;gap:10px}
+.row label{flex:1;min-width:0}
+.form-actions{display:flex;gap:8px;justify-content:flex-end;margin-top:6px;flex-wrap:wrap}
+.form-actions .danger{margin-right:auto}
+
+/* ---------- toast & sync ---------- */
+#toast{
+  position:fixed;left:50%;bottom:96px;transform:translate(-50%,12px);
+  background:#10141f;border:1px solid var(--line-2);color:var(--text);
+  padding:10px 16px;border-radius:10px;font-size:13px;z-index:200;
+  opacity:0;pointer-events:none;transition:.2s;max-width:90vw;text-align:center;
+}
+#toast.show{opacity:1;transform:translate(-50%,0)}
+
+.sync-badge{
+  position:fixed;left:14px;bottom:86px;z-index:60;
+  font-size:11px;color:var(--muted);
+  background:#10141f;border:1px solid var(--line);border-radius:99px;
+  padding:5px 10px;
+}
+.sync-badge.warn{color:var(--warn);border-color:rgba(255,209,102,.4)}
+</style>
+</head>
+<body data-page="materi">
+
+<header class="topbar">
+  <a class="brand" href="index.html">vintec<span>.pkl</span></a>
+  <nav class="topnav">
+    <a href="index.html">Home</a>
+    <a href="collection.html">Koleksi</a>
+  </nav>
+</header>
+
+<main>
+  <!-- ============ VIEW DAFTAR KARTU ============ -->
+  <section id="viewList" class="view">
+    <a id="backLink" class="back" href="collection.html">← Koleksi</a>
+
+    <header class="mapel-head">
+      <div class="mapel-emoji" id="mapelEmoji">📘</div>
+      <div class="mapel-info">
+        <div class="mapel-kicker">Materi</div>
+        <h1 id="mapelTitle">Memuat…</h1>
+        <p id="mapelMeta" class="muted">Sinkron ke Google Sheets…</p>
+        <div class="bar"><i id="mapelBar"></i></div>
+      </div>
+    </header>
+
+    <div id="babWrap"></div>
+    <div id="emptyList" class="empty" hidden>
+      Belum ada kartu materi untuk mapel ini.<br>Klik “➕ Tambah kartu” atau isi tab <b>Kartu</b> di Google Sheets.
+    </div>
+
+    <div class="add-row">
+      <button id="addKartu" class="btn">➕ Tambah kartu</button>
+    </div>
+  </section>
+
+  <!-- ============ VIEW BACA ============ -->
+  <section id="viewRead" class="view" hidden>
+    <a id="backToList" class="back" href="#">← Semua kartu</a>
+    <nav id="crumb" class="crumb"></nav>
+
+    <div class="read-head">
+      <h1 id="readTitle">Memuat…</h1>
+      <div class="read-tools">
+        <button id="editBtn" class="btn ghost small">✎ Edit</button>
+      </div>
+    </div>
+
+    <article id="readBody" class="read-body"></article>
+
+    <div class="read-bar">
+      <button id="prevBtn" class="btn ghost">← Sebelumnya</button>
+      <button id="doneBtn" class="btn primary">✅ Tandai Selesai</button>
+      <button id="nextBtn" class="btn ghost">Berikutnya →</button>
+    </div>
+  </section>
+</main>
+
+<!-- ============ MODAL TAMBAH / EDIT ============ -->
+<div id="modal" class="modal" hidden>
+  <div class="modal-card">
+    <div class="modal-head">
+      <span id="modalTitle">Tambah kartu materi</span>
+      <button id="closeModal" class="icon-btn" type="button">✕</button>
+    </div>
+    <form id="kartuForm">
+      <input type="hidden" id="kId">
+
+      <label>Judul kartu
+        <input id="kJudul" type="text" required placeholder="Pengantar Basis Data">
+      </label>
+
+      <div class="row">
+        <label>Bab
+          <input id="kBab" type="text" required list="babList" placeholder="bab-1">
+        </label>
+        <label>Urut
+          <input id="kUrut" type="number" min="1" step="1" placeholder="1">
+        </label>
+      </div>
+      <datalist id="babList"></datalist>
+
+      <div class="row">
+        <label>Tipe isi
+          <select id="kTipe">
+            <option value="teks">teks — catatan langsung dari Sheets</option>
+            <option value="html">html — file .html di folder materi/</option>
+            <option value="pdf">pdf — link / file PDF</option>
+            <option value="gambar">gambar — foto / gambar</option>
+            <option value="video">video — YouTube</option>
+          </select>
+        </label>
+        <label>Emoji
+          <input id="kEmoji" type="text" maxlength="4" placeholder="📘">
+        </label>
+      </div>
+
+      <label id="wrapIsi">Isi teks
+        <textarea id="kIsi" rows="5" placeholder="Tulis catatan materi di sini…"></textarea>
+      </label>
+
+      <label id="wrapLink">Link / file
+        <input id="kLink" type="text" placeholder="materi/contoh.html atau https://…">
+      </label>
+
+      <div class="form-actions">
+        <button id="deleteKartuBtn" class="btn ghost danger" type="button" hidden>🗑 Hapus</button>
+        <button id="cancelKartuBtn" class="btn ghost" type="button">Batal</button>
+        <button class="btn primary" type="submit">💾 Simpan</button>
+      </div>
+    </form>
+  </div>
+</div>
+
+<div id="toast"></div>
+<div id="syncBadge" class="sync-badge" hidden>☁ memuat sheet…</div>
+
+<script src="materi.js"></script>
+</body>
+</html>
